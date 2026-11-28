@@ -1,0 +1,15 @@
+int findMaxConsecutiveOnes(vector<int>& nums) {
+    int currentStreak = 0;
+    int maxStreak = 0;
+
+    for (int x : nums) {
+        if (x == 1) {
+            currentStreak++;
+            maxStreak = max(maxStreak, currentStreak);
+        } else {
+            currentStreak = 0;
+        }
+    }
+
+    return maxStreak;
+}
