@@ -50,18 +50,29 @@ Explanation: Every subsequence of string a is also a subsequence of string b. S
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 5.29%)  
-**Memory:** 8.1 MB (beats 42.67%)  
-**Submitted:** 2026-11-28T09:37:09.646Z  
+**Runtime:** 1 ms (beats 15.23%)  
+**Memory:** 8.1 MB (beats 76.45%)  
+**Submitted:** 2026-11-29T03:00:50.787Z  
 
 ```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
 class Solution {
 public:
-    int findLUSlength(string a, string b) {
-        if(a==b){
-            return -1;
+    bool detectCapitalUse(string word) {
+        int n = word.size();
+        int upperCount = 0;
+
+        for (char c : word) {
+            if (isupper(c)) {
+                ++upperCount;
+            }
         }
-        return max(a.length(), b.length());
+
+        return upperCount == n ||
+               upperCount == 0 ||
+               (upperCount == 1 && isupper(word[0]));
     }
 };
 ```
