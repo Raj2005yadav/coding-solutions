@@ -1,0 +1,51 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+    while (t--) {
+        int n;
+        cin >> n;
+        vector<long long> a(n), b(n);
+
+        for (int i = 0; i < n; i++) {
+            cin >> a[i];
+        }
+        for (int i = 0; i < n; i++) {
+            cin >> b[i];
+        }
+
+        int curA = 0, maxA = 0;
+        int curB = 0, maxB = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (a[i] > 0) {
+                curA++;
+                maxA = max(maxA, curA);
+            } else {
+                curA = 0;
+            }
+
+            if (b[i] > 0) {
+                curB++;
+                maxB = max(maxB, curB);
+            } else {
+                curB = 0;
+            }
+        }
+
+        if (maxA > maxB) {
+            cout << "OM\n";
+        } else if (maxB > maxA) {
+            cout << "ADDY\n";
+        } else {
+            cout << "DRAW\n";
+        }
+    }
+
+    return 0;
+}
