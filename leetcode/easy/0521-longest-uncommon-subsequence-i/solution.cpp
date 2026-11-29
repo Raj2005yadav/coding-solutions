@@ -1,9 +1,20 @@
+#include <bits/stdc++.h>
+using namespace std;
+
 class Solution {
 public:
-    int findLUSlength(string a, string b) {
-        if(a==b){
-            return -1;
+    bool detectCapitalUse(string word) {
+        int n = word.size();
+        int upperCount = 0;
+
+        for (char c : word) {
+            if (isupper(c)) {
+                ++upperCount;
+            }
         }
-        return max(a.length(), b.length());
+
+        return upperCount == n ||
+               upperCount == 0 ||
+               (upperCount == 1 && isupper(word[0]));
     }
 };
