@@ -75,7 +75,7 @@ Thus, the final array is $[3, 3, 3, 3]$.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-05T17:12:18.463Z  
+**Submitted:** 2026-12-05T17:12:07.789Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
