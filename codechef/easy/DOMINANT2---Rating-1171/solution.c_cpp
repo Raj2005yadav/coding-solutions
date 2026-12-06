@@ -1,0 +1,45 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+void solve() {
+    int n;
+    cin >> n;
+    
+    // Since 1 <= A[i] <= N, a vector of size n + 1 works as a frequency map
+    vector<int> freq(n + 1, 0);
+    for (int i = 0; i < n; i++) {
+        int x;
+        cin >> x;
+        freq[x]++;
+    }
+    
+    int max_freq = 0;
+    int max_count = 0;
+    
+    for (int i = 1; i <= n; i++) {
+        if (freq[i] > max_freq) {
+            max_freq = freq[i];
+            max_count = 1; // Found a new strictly higher frequency
+        } else if (freq[i] == max_freq) {
+            max_count++;   // Found a tie for the current highest frequency
+        }
+    }
+    
+    if (max_count == 1) {
+        cout << "YES\n";
+    } else {
+        cout << "NO\n";
+    }
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+    return 0;
+}
