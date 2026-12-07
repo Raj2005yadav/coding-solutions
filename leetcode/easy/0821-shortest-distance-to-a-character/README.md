@@ -45,8 +45,8 @@ Output: [3,2,1,0]
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 9.6 MB (beats 15.36%)  
-**Submitted:** 2026-12-07T13:52:23.130Z  
+**Memory:** 9.2 MB (beats 70.52%)  
+**Submitted:** 2026-12-07T13:52:41.293Z  
 
 ```cpp
 class Solution {
@@ -55,7 +55,7 @@ public:
         int n = s.length();
         vector<int> ans(n);
         
-        // Pass 1: Left to right (distance to closest 'c' on the left)
+      
         int prev = -n;
         for (int i = 0; i < n; i++) {
             if (s[i] == c) {
@@ -64,7 +64,7 @@ public:
             ans[i] = i - prev;
         }
         
-        // Pass 2: Right to left (min with distance to closest 'c' on the right)
+        
         prev = 2 * n;
         for (int i = n - 1; i >= 0; i--) {
             if (s[i] == c) {
