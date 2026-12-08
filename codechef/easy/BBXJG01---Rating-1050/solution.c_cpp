@@ -1,0 +1,32 @@
+class StackUsingQueues {
+    queue<int> q1, q2;
+
+public:
+    void push(int x) {
+        // Push the new element into the helper queue
+        q2.push(x);
+
+        // Move all existing elements behind the new element
+        while (!q1.empty()) {
+            q2.push(q1.front());
+            q1.pop();
+        }
+
+        // Swap the queues so q1 always has the stack order
+        swap(q1, q2);
+    }
+
+    int pop() {
+        int val = q1.front();
+        q1.pop();
+        return val;
+    }
+
+    int top() {
+        return q1.front();
+    }
+
+    bool empty() {
+        return q1.empty();
+    }
+};
