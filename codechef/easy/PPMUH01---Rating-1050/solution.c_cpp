@@ -1,0 +1,36 @@
+class QueueUsingStacks {
+private:
+    stack<int> inStack;
+    stack<int> outStack;
+
+    // Helper to transfer elements only when outStack is empty
+    void transferIfNeeded() {
+        if (outStack.empty()) {
+            while (!inStack.empty()) {
+                outStack.push(inStack.top());
+                inStack.pop();
+            }
+        }
+    }
+
+public:
+    void pushElement(int x) {
+        inStack.push(x);
+    }
+
+    int popElement() {
+        transferIfNeeded();
+        int frontVal = outStack.top();
+        outStack.pop();
+        return frontVal;
+    }
+
+    int peekElement() {
+        transferIfNeeded();
+        return outStack.top();
+    }
+
+    bool isEmptyResult() {
+        return inStack.empty() && outStack.empty();
+    }
+};
