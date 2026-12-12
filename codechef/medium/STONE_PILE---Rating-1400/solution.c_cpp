@@ -1,0 +1,52 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+void solve() {
+    int n;
+    cin >> n;
+    
+    queue<long long> q;
+    for (int i = 0; i < n; i++) {
+        long long x;
+        cin >> x;
+        q.push(x);
+    }
+    
+    int turn = 1; // 1 for Aman, 0 for Akshat
+    int last_player = 1;
+    
+    while (q.size() > 1) {
+        if (turn == 1) {
+            // Aman: Move 1 once, Move 2 once
+            q.push(q.front());
+            q.pop();
+            
+            q.pop();
+        } else {
+            // Akshat: Move 1 twice, Move 2 once
+            q.push(q.front());
+            q.pop();
+            q.push(q.front());
+            q.pop();
+            
+            q.pop();
+        }
+        
+        last_player = turn;
+        turn = 1 - turn;
+    }
+    
+    cout << last_player << " " << q.front() << "\n";
+}
+
+int main() {
+   
+    
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+    
+    return 0;
+}
